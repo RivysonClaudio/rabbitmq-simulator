@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RabbitMQ Sandbox</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>RabbitMQ Simulator</h1>
+            <div class="header-actions">
+                <button onclick="resetSandbox()" class="reset-btn">Resetar</button>
+                <button onclick="toggleHelp()" class="help-btn">Ajuda</button>
+            </div>
+        </header>
+
+        <div class="main-layout">
+            <!-- Sidebar: apenas Log -->
+            <div class="sidebar">
+                <div class="panel-section">
+                    <h2>Log de Eventos</h2>
+                    <div id="eventLog" class="event-log"></div>
+                    <button onclick="clearLog()" class="clear-btn">Limpar Log</button>
+                </div>
+            </div>
+
+            <!-- Área do Sandbox -->
+            <div class="sandbox-area" id="sandboxArea">
+                <div class="sandbox-zoom-controls">
+                    <button type="button" onclick="sandboxZoomOut()" title="Diminuir zoom">−</button>
+                    <span id="sandboxZoomLabel">100%</span>
+                    <button type="button" onclick="sandboxZoomIn()" title="Aumentar zoom">+</button>
+                </div>
+                <div id="sandboxZoomWrapper" class="sandbox-zoom-wrapper">
+                    <div id="sandboxZoomInner" class="sandbox-zoom-inner">
+                    <div id="sandbox" class="sandbox">
+                        <svg id="connections" class="connections-layer"></svg>
+                        <div id="elements" class="elements-layer"></div>
+                        <div id="connectionLabels" class="connection-labels-layer"></div>
+                        <div class="empty-sandbox" id="emptySandbox">
+                            <p>Canvas vazio</p>
+                            <p class="hint">Use os botões no footer para criar elementos</p>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        
+        <div class="footer-controls">
+            <button onclick="newProducer()">New Producer</button>
+            <button onclick="newExchange()">New Exchange</button>
+            <button onclick="newQueue()">New Queue</button>
+            <button onclick="newConsumer()">New Consumer</button>
+        </div>
+    </div>
+
+    <!-- Modal de Ajuda -->
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="toggleHelp()">&times;</span>
+            <h2>Como Usar o Sandbox</h2>
+            <div class="help-content">
+                <h3>1. Criar Elementos</h3>
+                <p>Crie Producers, Exchanges, Queues e Consumers usando os botões no footer.</p>
+                
+                <h3>2. Conectar (Bindings)</h3>
+                <p>Conecte Exchanges às Queues usando routing keys.</p>
+                <ul>
+                    <li><strong>Direct:</strong> Routing key deve ser exata</li>
+                    <li><strong>Topic:</strong> Use * (uma palavra) ou # (múltiplas)</li>
+                    <li><strong>Fanout:</strong> Ignora routing key, entrega para todas</li>
+                </ul>
+                
+                <h3>3. Publicar Mensagens</h3>
+                <p>Publique mensagens nas Exchanges e veja o fluxo visual.</p>
+                
+                <h3>4. Consumir Mensagens</h3>
+                <p>Consuma mensagens das Queues para processá-las.</p>
+                
+                <h3>5. Interagir</h3>
+                <p>Arraste elementos no sandbox para reposicioná-los. Clique para ver detalhes.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Edição -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditModal()">&times;</span>
+            <h2 id="editTitle">Editar</h2>
+            <div class="edit-content">
+                <div id="editFields"></div>
+                <div style="margin-top: 16px; display: flex; gap: 8px; justify-content: space-between; flex-wrap: wrap;">
+                    <button type="button" onclick="deleteCurrentElement()" class="delete-element-btn">Excluir</button>
+                    <div style="display: flex; gap: 8px;">
+                        <button onclick="closeEditModal()" style="background:#6c757d;">Cancelar</button>
+                        <button onclick="saveEditModal()">Salvar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="state.js"></script>
+    <script src="Producer.js"></script>
+    <script src="Exchange.js"></script>
+    <script src="Queue.js"></script>
+    <script src="Consumer.js"></script>
+    <script src="Connection.js"></script>
+    <script src="Canvas.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
